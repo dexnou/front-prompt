@@ -1,164 +1,181 @@
-# Documentación del Proyecto: Frontend Prompt
+# 📝 PROMPT FRONTEND
 
-## 🧭 Descripción General
+## 🎯 Sobre el Proyecto
 
-**Frontend Prompt** es una aplicación web construida con **React + Vite**, diseñada como interfaz para consumir la API REST del proyecto **Backend Prompt**.  
-El objetivo es ofrecer un entorno funcional donde los alumnos puedan practicar integración frontend-backend y el uso de prompts de IA para optimizar el flujo de trabajo.
-
-Este proyecto se despliega en **Vercel**, mientras que el backend se aloja en **Render.com** y la base de datos en **MongoDB Atlas**.
+**TaskManager** es una aplicación web moderna para gestión de tareas personales, desarrollada con **React + Vite**. Esta SPA (Single Page Application) permite a los usuarios crear, editar, eliminar y organizar sus tareas de manera intuitiva, con un sistema de autenticación robusto.
 
 ---
 
-## 🧱 Estructura del Proyecto
+## ✨ Características Principales
+
+- 🔐 **Autenticación completa** - Registro, login y logout seguro
+- 📋 **Gestión de tareas** - CRUD completo de tareas personales
+- 🎨 **Interfaz moderna** - Diseño responsivo y user-friendly
+- 🛡️ **Rutas protegidas** - Navegación segura basada en autenticación
+- 📱 **Responsive design** - Perfecta en móviles y desktop
+- ⚡ **Rápida carga** - Optimizada con Vite
+
+---
+
+## 🏗️ Arquitectura del Proyecto
 
 ```
-frontend/
-│
-├── .env                         # Variables de entorno
-├── .gitignore                   # Archivos y carpetas ignorados por Git
-├── eslint.config.js             # Configuración del linter
-├── index.html                   # Punto de entrada principal de la app
-├── package.json                 # Dependencias y scripts de npm
-├── vite.config.js               # Configuración de Vite
-│
-├── src/
-│   ├── components/              # Componentes reutilizables (formularios, botones, etc.)
-│   ├── context/                 # Contexto global de usuario y autenticación
-│   ├── hooks/                   # Hooks personalizados
-│   ├── pages/                   # Páginas del sitio (Login, Registro, Dashboard, etc.)
-│   ├── services/                # Conexión con el backend mediante fetch/axios
-│   ├── App.jsx                  # Componente raíz
-│   ├── main.jsx                 # Renderizado principal de ReactDOM
-│   └── styles/                  # Archivos CSS globales
-│
-└── public/                      # Recursos estáticos
+src/
+├── components/
+│   ├── Footer.jsx              # Pie de página
+│   ├── Header.jsx              # Navegación principal
+│   ├── PrivateRoute.jsx        # Protección de rutas privadas
+│   ├── PublicRoute.jsx         # Rutas públicas
+│   ├── TaskInput.jsx           # Formulario para crear tareas
+│   ├── TaskItem.jsx            # Componente individual de tarea
+│   └── TaskList.jsx            # Lista de tareas
+├── context/
+│   └── AuthContext.jsx         # Estado global de autenticación
+├── hooks/
+│   └── useTasks.jsx            # Hook personalizado para tareas
+├── layout/
+│   └── Layout.jsx              # Layout principal de la app
+├── pages/
+│   ├── Login.jsx               # Página de inicio de sesión
+│   ├── MisTareas.jsx           # Dashboard principal
+│   ├── NotFound.jsx            # Página 404
+│   └── Register.jsx            # Página de registro
+├── router/
+│   └── RouterApp.jsx           # Configuración de rutas
+├── services/
+│   ├── apiAuth.js              # Servicios de autenticación
+│   └── apiTasks.js             # Servicios de tareas
+├── styles/
+│   └── index.jsx               # Estilos globales
+└── utils/
+    └── formatDate.js           # Utilidades para fechas
 ```
 
 ---
 
-## ⚙️ Tecnologías Utilizadas
+## 🛠️ Stack Tecnológico
 
-- **React 18** – Librería principal de la UI.
-- **Vite** – Herramienta de desarrollo rápida y moderna.
-- **React Router DOM** – Enrutamiento de páginas.
-- **Zod** – Validación de datos en formularios.
-- **Fetch / Axios** – Comunicación con el backend.
-- **Tailwind CSS** o **CSS Modules** – Estilado (según configuración).
-- **Vercel** – Hosting del frontend.
+| Tecnología | Propósito |
+|-----------|-----------|
+| **React 18** | Librería principal de UI |
+| **Vite** | Build tool y dev server |
+| **React Router DOM** | Enrutamiento SPA |
+| **Context API** | Gestión de estado global |
+| **CSS Modules** | Estilos modulares |
+| **JavaScript ES6+** | Lenguaje principal |
 
 ---
 
-## 🌐 Comunicación con el Backend
+## 🚀 Instalación y Configuración
 
-El frontend consume los endpoints del proyecto **Backend Prompt**, manejando autenticación JWT y operaciones CRUD sobre tareas.
+### Prerrequisitos
+- Node.js 16+ 
+- npm o yarn
 
-Ejemplo de configuración del endpoint base:
+### Pasos de instalación
 
+1. **Clona el repositorio**
+   ```bash
+   git clone https://github.com/dexnou/front-prompt.git
+   cd frontend-prompt-master
+   ```
+
+2. **Instala las dependencias**
+   ```bash
+   npm install
+   ```
+
+3. **Configura las variables de entorno**
+   ```bash
+   cp .env.example .env
+   ```
+
+4. **Inicia el servidor de desarrollo**
+   ```bash
+   npm run dev
+   ```
+
+---
+
+## � Scripts Disponibles
+
+```bash
+npm run dev      # Servidor de desarrollo (modo hot-reload)
+npm run build    # Build de producción
+npm run preview  # Preview del build local
+npm run lint     # Análisis de código con ESLint
+```
+
+---
+
+## 🎨 Flujo de la Aplicación
+
+### 1. Autenticación
+- **Registro**: Los nuevos usuarios crean una cuenta
+- **Login**: Autenticación con JWT tokens
+- **Protección**: Rutas automáticamente protegidas
+
+### 2. Gestión de Tareas
+- **Crear**: Agregar nuevas tareas con título y descripción
+- **Listar**: Ver todas las tareas del usuario autenticado
+- **Editar**: Modificar tareas existentes
+- **Eliminar**: Borrar tareas no deseadas
+- **Estado**: Marcar tareas como completadas
+
+### 3. Navegación
+- **Header dinámico**: Cambia según el estado de autenticación
+- **Rutas protegidas**: Redirección automática al login
+- **Footer consistente**: Información del desarrollador
+
+---
+
+## 🔧 Configuración del Entorno
+
+### Variables de entorno (.env)
+```env
+VITE_API_URL=http://localhost:3000/api
+VITE_APP_NAME=TaskManager
+```
+
+### Configuración de Vite (vite.config.js)
 ```js
-// src/services/api.js
-const API_URL = import.meta.env.VITE_API_URL;
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
 
-export const getTasks = async (token) => {
-  const res = await fetch(`${API_URL}/api/tasks`, {
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
-  });
-  return await res.json();
-};
+export default defineConfig({
+  plugins: [react()],
+  server: {
+    port: 5173,
+    open: true
+  }
+})
 ```
 
 ---
 
-## 🔑 Autenticación
+## 🤝 Contribución
 
-La app implementa un **contexto global de usuario** (`UserContext`) que gestiona:
+¿Quieres contribuir? ¡Genial! Sigue estos pasos:
 
-- Almacenamiento del token JWT en `localStorage`.
-- Estado de sesión (logueado/no logueado).
-- Cierre de sesión automático si el token expira.
-
-Ejemplo simplificado:
-
-```js
-import { createContext, useState, useEffect } from "react";
-
-export const UserContext = createContext();
-
-export const UserProvider = ({ children }) => {
-  const [user, setUser] = useState(null);
-
-  useEffect(() => {
-    const token = localStorage.getItem("token");
-    if (token) setUser({ token });
-  }, []);
-
-  const logout = () => {
-    localStorage.removeItem("token");
-    setUser(null);
-  };
-
-  return (
-    <UserContext.Provider value={{ user, setUser, logout }}>
-      {children}
-    </UserContext.Provider>
-  );
-};
-```
+1. Fork el proyecto
+2. Crea una rama feature (`git checkout -b feature/AmazingFeature`)
+3. Commit tus cambios (`git commit -m 'Add some AmazingFeature'`)
+4. Push a la rama (`git push origin feature/AmazingFeature`)
+5. Abre un Pull Request
 
 ---
 
-## 🧩 Páginas Principales
+## 📄 Licencia
 
-| Página | Descripción |
-|--------|--------------|
-| **Login** | Permite iniciar sesión y guardar token JWT. |
-| **Registro** | Crea nuevos usuarios y muestra mensajes de validación. |
-| **Dashboard** | Lista tareas del usuario autenticado. |
-| **Crear tarea** | Permite agregar una nueva tarea. |
-| **Editar tarea** | Permite modificar una tarea existente. |
-| **404** | Página de error en caso de ruta inexistente. |
+Este proyecto está bajo la Licencia MIT. Ver el archivo `LICENSE` para más detalles.
 
 ---
 
-## ⚡ Variables de Entorno
+## 👨‍💻 Desarrollado por
 
-El archivo `.env` define variables necesarias para conectar con el backend:
-
-```
-VITE_API_URL=https://backend-prompt.onrender.com
-VITE_ENV=production
-```
-
-Durante el desarrollo local puede apuntar a `http://localhost:3000`.
+**Tu Nombre** - [@dexnou](https://github.com/dexnou)
 
 ---
 
-## 🚀 Scripts Disponibles
-
-| Comando | Descripción |
-|----------|-------------|
-| `npm run dev` | Ejecuta el servidor local de desarrollo (Vite). |
-| `npm run build` | Genera la versión optimizada para producción. |
-| `npm run preview` | Sirve la build generada localmente. |
-| `npm run lint` | Ejecuta análisis de código con ESLint. |
-
----
-
-## 💡 Buenas Prácticas de Prompts en el Curso
-
-Este frontend se utiliza en el marco del **Curso de Prompt Engineering para Desarrolladores FrontEnd**.  
-Algunos ejemplos de prompts aplicados en el proyecto:
-
-- Generar textos de error o validación más claros.
-- Pedir optimización de UI con Tailwind CSS.
-- Crear estructuras de componentes o hooks reutilizables.
-- Generar mensajes de confirmación accesibles e inclusivos.
-
----
-
-## 🧠 Conclusión
-
-El **Frontend Prompt** es un entorno de práctica para consolidar habilidades de desarrollo moderno en React, integrando la comunicación con un backend real y el uso de IA para acelerar el trabajo diario.  
-Su estructura modular y el uso de contextos, hooks y validaciones lo convierten en una base sólida para proyectos educativos o productivos.
+¿Te gusta el proyecto? ¡Dale una ⭐ en GitHub!
 
